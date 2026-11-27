@@ -1,12 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { AlertCircle, Eye, EyeOff, LockKeyhole, ShieldCheck } from "lucide-react";
+import { AlertCircle, ArrowRight, Eye, EyeOff, LockKeyhole, Mail, Sparkles } from "lucide-react";
 import { authApi } from "@/lib/api/auth";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { AuthCard, AuthEyebrow, authInputClass } from "@/components/auth/auth-ui";
 import Link from "next/link";
 
 export default function LoginPage() {
@@ -50,70 +48,60 @@ export default function LoginPage() {
   };
 
   return (
-    <section className="w-full max-w-md rounded-2xl border border-sky-200/15 bg-card/90 p-1 shadow-2xl shadow-slate-950/40 backdrop-blur-xl">
-      <div className="rounded-[0.9rem] border border-white/5 bg-background/35 p-6 sm:p-8">
-        <div className="mb-7 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[.16em] text-cyan-300">
-            <ShieldCheck className="h-4 w-4" />
-            VYOMRIX Security Operations
-          </div>
-          <h1 className="text-3xl font-semibold tracking-tight">Operator sign in</h1>
-          <p className="text-sm leading-6 text-muted-foreground">
-            Private access for the live engineering workspace.
-          </p>
-        </div>
+    <AuthCard>
+      <AuthEyebrow icon={<Sparkles />}>Recruiter access</AuthEyebrow>
+      <h1 className="mt-3 text-[1.7rem] font-semibold leading-tight tracking-tight text-white">See it working in two minutes</h1>
+      <p className="mt-2 text-sm leading-6 text-slate-400">No account needed. Launch an attack, watch the rules catch each step and contain the incident yourself.</p>
+      <form action="/demo-login" method="post" className="mt-6">
+        <button type="submit" className="group relative inline-flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 text-[15px] font-semibold text-slate-950 shadow-[0_12px_40px_-12px_rgb(34_211_238/.8)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/30">
+          <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+          <span className="relative">Open recruiter demo</span>
+          <ArrowRight className="relative h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        </button>
+      </form>
+      <ul className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px] text-slate-400">
+        {["30 minute session", "Synthetic data", "Stays in your tab"].map((t) => (
+          <li key={t} className="rounded-lg border border-white/[.07] px-2 py-1.5">{t}</li>
+        ))}
+      </ul>
 
-        <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-          {error && (
-            <div role="alert" className="flex gap-3 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              {error}
-            </div>
-          )}
-
-          <div className="space-y-2">
-            <Label htmlFor="email">Work email</Label>
-            <Input id="email" name="email" type="email" autoComplete="email" placeholder="name@company.com" value={email} onChange={(event) => setEmail(event.target.value)} required disabled={isPending} className="h-11 bg-background/60" />
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="password">Password</Label>
-              <Link href="/forgot-password" className="text-xs font-medium text-primary hover:underline">Forgot password?</Link>
-            </div>
-            <div className="relative">
-              <Input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required disabled={isPending} className="h-11 bg-background/60 pr-11" />
-              <Button type="button" variant="ghost" size="icon-sm" className="absolute right-1 top-1" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((value) => !value)}>
-                {showPassword ? <EyeOff /> : <Eye />}
-              </Button>
-            </div>
-          </div>
-
-          <Button className="h-11 w-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 font-semibold text-slate-950 hover:opacity-90" type="submit" disabled={isPending}>
-            {isPending ? "Signing in..." : "Sign in"}
-          </Button>
-        </form>
-
-        <div className="my-7 flex items-center gap-3 text-xs uppercase tracking-[.14em] text-muted-foreground">
-          <span className="h-px flex-1 bg-border" />
-          Recruiter access
-          <span className="h-px flex-1 bg-border" />
-        </div>
-
-        <form action="/demo-login" method="post">
-          <Button type="submit" variant="outline" className="h-12 w-full border-cyan-300/25 bg-cyan-300/[.06] text-cyan-50 hover:bg-cyan-300/[.12]">
-            Open recruiter demo
-          </Button>
-        </form>
-        <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">
-          No username or password. Opens a short-lived, read-only workspace containing synthetic Cyber Defense Lab data only.
-        </p>
-
-        <div className="mt-6 flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
-          <LockKeyhole className="h-3.5 w-3.5 text-success" />
-          Demo access cannot modify incidents, rules, users, telemetry or system settings.
-        </div>
+      <div className="my-7 flex items-center gap-3 text-[10.5px] font-semibold uppercase tracking-[.2em] text-slate-500">
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/15" />
+        Owner sign in
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/15" />
       </div>
-    </section>
+
+      <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+        {error && (
+          <div role="alert" className="flex gap-3 rounded-xl border border-rose-400/30 bg-rose-400/10 p-3 text-sm text-rose-300">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            {error}
+          </div>
+        )}
+        <div className="space-y-1.5">
+          <label htmlFor="email" className="text-[13px] font-medium text-slate-300">Work email</label>
+          <div className="relative">
+            <Mail className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-slate-500" />
+            <input id="email" name="email" type="email" autoComplete="email" placeholder="name@company.com" value={email} onChange={(event) => setEmail(event.target.value)} required disabled={isPending} className={`${authInputClass} pl-10`} />
+          </div>
+        </div>
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <label htmlFor="password" className="text-[13px] font-medium text-slate-300">Password</label>
+            <Link href="/forgot-password" className="text-xs font-medium text-cyan-300 hover:text-cyan-200 hover:underline">Forgot password?</Link>
+          </div>
+          <div className="relative">
+            <LockKeyhole className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-slate-500" />
+            <input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required disabled={isPending} className={`${authInputClass} pl-10 pr-11`} />
+            <button type="button" className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-white/5 hover:text-slate-200" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((value) => !value)}>
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+        <button type="submit" disabled={isPending} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[.04] text-sm font-semibold text-slate-100 transition hover:border-cyan-400/40 hover:bg-white/[.07] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/20 disabled:opacity-60">
+          {isPending ? "Signing in..." : "Sign in"}
+        </button>
+      </form>
+    </AuthCard>
   );
 }

@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 
 import { Suspense } from "react";
+import { AuthCard, authInputClass } from "@/components/auth/auth-ui";
 
 function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -44,14 +45,14 @@ function ResetPasswordForm() {
   };
 
   return (
-    <section className="w-full max-w-md rounded-2xl border border-sky-200/15 bg-card/85 p-1 shadow-2xl shadow-slate-950/40 backdrop-blur-xl">
-      <div className="rounded-[0.9rem] border border-white/5 bg-background/35 p-6 sm:p-8">
+    <AuthCard>
+      <div>
         <div className="mb-7 space-y-3">
           <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[.16em] text-cyan-300">
             <ShieldCheck className="h-4 w-4" /> Account Security
           </div>
-          <h1 className="text-3xl font-semibold tracking-tight">Create new password</h1>
-          <p className="text-sm leading-6 text-muted-foreground">
+          <h1 className="text-[1.7rem] font-semibold tracking-tight text-white">Create new password</h1>
+          <p className="text-sm leading-6 text-slate-400">
             Enter your new password below. Ensure it meets the enterprise security requirements.
           </p>
         </div>
@@ -62,7 +63,7 @@ function ResetPasswordForm() {
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
               <p>{success}</p>
             </div>
-            <Link href="/login" className="flex items-center justify-center w-full h-11 rounded-md border border-border bg-surface-sunken hover:bg-surface-elevated text-sm font-medium transition-colors">
+            <Link href="/login" className="flex items-center justify-center w-full h-11 rounded-md border border-white/15 bg-white/[.04] text-slate-100 hover:border-cyan-400/40 hover:bg-white/[.07] text-sm font-medium transition-colors">
               Continue to Sign In
             </Link>
           </div>
@@ -79,7 +80,7 @@ function ResetPasswordForm() {
             <div className="space-y-2">
               <Label htmlFor="new_password">New Password</Label>
               <div className="relative">
-                <Input id="new_password" name="new_password" type={showPassword ? "text" : "password"} autoComplete="new-password" required disabled={isPending || !token} className="h-11 bg-background/60 pr-11" />
+                <Input id="new_password" name="new_password" type={showPassword ? "text" : "password"} autoComplete="new-password" required disabled={isPending || !token} className={`${authInputClass} pr-11`} />
                 <Button type="button" variant="ghost" size="icon-sm" className="absolute right-1 top-1" onClick={() => setShowPassword(!showPassword)}>
                   {showPassword ? <EyeOff /> : <Eye />}
                 </Button>
@@ -88,16 +89,16 @@ function ResetPasswordForm() {
 
             <div className="space-y-2">
               <Label htmlFor="confirm_password">Confirm Password</Label>
-              <Input id="confirm_password" name="confirm_password" type={showPassword ? "text" : "password"} autoComplete="new-password" required disabled={isPending || !token} className="h-11 bg-background/60" />
+              <Input id="confirm_password" name="confirm_password" type={showPassword ? "text" : "password"} autoComplete="new-password" required disabled={isPending || !token} className={authInputClass} />
             </div>
 
-            <Button className="h-11 w-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 font-semibold text-slate-950 hover:opacity-90" type="submit" disabled={isPending || !token}>
+            <Button className="h-11 w-full rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 font-semibold text-slate-950 hover:opacity-90" type="submit" disabled={isPending || !token}>
               {isPending ? "Resetting password..." : "Reset password"}
             </Button>
           </form>
         )}
       </div>
-    </section>
+    </AuthCard>
   );
 }
 

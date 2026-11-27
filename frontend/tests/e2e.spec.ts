@@ -9,7 +9,7 @@ test.describe('Vyomrix End-to-End Test Suite', () => {
     await page.goto('/login');
     
     // Submit empty form
-    await page.click('button[type="submit"]');
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     
     // HTML5 validation usually catches this, so we remain on /login
     await expect(page).toHaveURL(/.*\/login/);
@@ -21,7 +21,7 @@ test.describe('Vyomrix End-to-End Test Suite', () => {
     await page.fill('input[name="email"]', email);
     await page.fill('input[name="password"]', 'invalid-ci-attempt');
     
-    await page.click('button[type="submit"]');
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     
     await expect(page.getByRole('alert')).toBeVisible();
     await expect(page).toHaveURL(/.*\/login/);
@@ -38,7 +38,7 @@ test.describe('Vyomrix End-to-End Test Suite', () => {
         const path = new URL(url).pathname;
         return path === '/' || path === '/dashboard';
       }),
-      page.click('button[type="submit"]')
+      page.getByRole('button', { name: 'Sign in', exact: true }).click()
     ]);
     
     // Wait for the UI to load
@@ -77,7 +77,7 @@ test.describe('Vyomrix End-to-End Test Suite', () => {
         const path = new URL(url).pathname;
         return path === '/' || path === '/dashboard';
       }),
-      page.click('button[type="submit"]')
+      page.getByRole('button', { name: 'Sign in', exact: true }).click()
     ]);
 
     const routes = [
