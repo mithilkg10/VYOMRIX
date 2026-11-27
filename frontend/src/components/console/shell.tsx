@@ -55,7 +55,7 @@ function Sidebar({ mode, open, onClose }: { mode: Mode; open: boolean; onClose: 
       {open && <button className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm lg:hidden" aria-label="Close navigation" onClick={onClose} />}
       <aside className={cn("fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col border-r bg-sidebar/95 backdrop-blur-xl transition-transform duration-200 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0", open && "translate-x-0")} aria-label="Primary navigation">
         <div className="flex h-16 items-center gap-3 border-b px-4">
-          <Link href="/" className="min-w-0 flex-1 text-foreground" aria-label="VYOMRIX overview"><VyomrixWordmark descriptor="Detection and response" /></Link>
+          <Link href="/" className="min-w-0 flex-1 text-foreground" aria-label="VYOMRIX overview"><VyomrixWordmark descriptor="SOC console" /></Link>
           <button className="rounded-md p-1.5 text-muted-foreground hover:bg-muted lg:hidden" onClick={onClose} aria-label="Close navigation"><X className="h-4 w-4" /></button>
         </div>
         <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
