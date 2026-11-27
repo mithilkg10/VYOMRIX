@@ -46,6 +46,7 @@
   --sidebar-accent: #eef4fa; --sidebar-accent-foreground: #0b1324;
   --surface-base: var(--background); --surface-raised: var(--card); --surface-elevated: var(--popover); --surface-sunken: var(--muted);
   --glow: 8 145 178; --glow-2: 124 58 237; --grid: 15 40 80;
+  --panel-bg: rgb(255 255 255 / .66); --panel-border: rgb(15 40 80 / .10); --panel-highlight: rgb(8 145 178 / .35);
   --radius: .85rem; --shadow-panel: 0 1px 2px rgb(15 30 60 / .05), 0 10px 28px rgb(15 30 60 / .07);
   --page-max: 100rem; --page-padding: clamp(1rem, 2vw, 2rem); --duration-fast: 120ms; --duration-normal: 180ms; --ease-out: cubic-bezier(.2,.8,.2,1);
 }
@@ -67,6 +68,7 @@
   --sidebar-accent: #0f182a; --sidebar-accent-foreground: #e6edf7;
   --surface-base: var(--background); --surface-raised: var(--card); --surface-elevated: var(--popover); --surface-sunken: var(--muted);
   --glow: 34 211 238; --glow-2: 139 92 246; --grid: 120 160 220;
+  --panel-bg: rgb(7 12 23 / .52); --panel-border: rgb(148 197 255 / .09); --panel-highlight: rgb(34 211 238 / .45);
   --shadow-panel: 0 1px 0 rgb(255 255 255 / .03) inset, 0 12px 36px rgb(0 0 0 / .35);
 }
 
@@ -78,10 +80,7 @@
     @apply min-h-screen bg-background text-foreground font-sans antialiased;
     background-image:
       radial-gradient(60rem 30rem at 10% -10%, rgb(var(--glow) / .10), transparent 70%),
-      radial-gradient(50rem 28rem at 100% 0%, rgb(var(--glow-2) / .08), transparent 70%),
-      linear-gradient(rgb(var(--grid) / .05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(var(--grid) / .05) 1px, transparent 1px);
-    background-size: auto, auto, 44px 44px, 44px 44px;
+      radial-gradient(50rem 28rem at 100% 0%, rgb(var(--glow-2) / .08), transparent 70%);
     background-attachment: fixed;
   }
   :focus-visible { @apply outline-2 outline-offset-2 outline-ring; }
@@ -92,7 +91,9 @@
 
 @layer components {
   .app-page { width: min(100%, var(--page-max)); margin-inline: auto; padding: var(--page-padding); }
-  .panel { @apply rounded-2xl border bg-card text-card-foreground; box-shadow: var(--shadow-panel); }
+  .panel { @apply relative rounded-2xl border text-card-foreground; background: var(--panel-bg); border-color: var(--panel-border); box-shadow: var(--shadow-panel); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+  .panel::after { content: ""; position: absolute; left: 1.25rem; right: 1.25rem; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--panel-highlight), transparent); pointer-events: none; }
+  .glass-bar { background: color-mix(in oklab, var(--background) 62%, transparent); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
   .panel-glow { position: relative; }
   .panel-glow::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgb(var(--glow) / .55), transparent 40%, transparent 60%, rgb(var(--glow-2) / .45)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
   .gradient-text { background: linear-gradient(110deg, rgb(var(--glow)) 0%, #3b82f6 45%, rgb(var(--glow-2)) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }

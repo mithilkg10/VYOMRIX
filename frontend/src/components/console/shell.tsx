@@ -13,6 +13,7 @@ import { getEngine, setPaused, useEngine, usePaused } from "@/lib/engine/use-eng
 import { logoutAction } from "@/app/(auth)/login/actions";
 import { Kbd, SevBadge, ago } from "./kit";
 import { VyomrixWordmark } from "@/components/brand";
+import { ConsoleBackground } from "./background";
 
 type Mode = "demo" | "owner";
 
@@ -53,7 +54,7 @@ function Sidebar({ mode, open, onClose }: { mode: Mode; open: boolean; onClose: 
   return (
     <>
       {open && <button className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm lg:hidden" aria-label="Close navigation" onClick={onClose} />}
-      <aside className={cn("fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col border-r bg-sidebar/95 backdrop-blur-xl transition-transform duration-200 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0", open && "translate-x-0")} aria-label="Primary navigation">
+      <aside className={cn("fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col border-r glass-bar transition-transform duration-200 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0", open && "translate-x-0")} aria-label="Primary navigation">
         <div className="flex h-16 items-center gap-3 border-b px-4">
           <Link href="/" className="min-w-0 flex-1 text-foreground" aria-label="VYOMRIX overview"><VyomrixWordmark descriptor="SOC console" /></Link>
           <button className="rounded-md p-1.5 text-muted-foreground hover:bg-muted lg:hidden" onClick={onClose} aria-label="Close navigation"><X className="h-4 w-4" /></button>
@@ -237,11 +238,12 @@ function CommandPalette({ mode }: { mode: Mode }) {
 export function ConsoleShell({ mode, children }: { mode: Mode; children: ReactNode }) {
   const [navOpen, setNavOpen] = useState(false);
   return (
-    <div className="flex min-h-dvh">
+    <div className="relative isolate flex min-h-dvh">
+      <ConsoleBackground />
       <a href="#main-content" className="sr-only z-[90] rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:absolute focus:left-4 focus:top-4">Skip to content</a>
       <Sidebar mode={mode} open={navOpen} onClose={() => setNavOpen(false)} />
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/80 px-4 backdrop-blur-xl sm:px-6">
+        <header className="glass-bar sticky top-0 z-30 flex h-16 items-center gap-3 border-b px-3 sm:px-6">
           <button type="button" className="grid h-9 w-9 place-items-center rounded-lg border bg-card lg:hidden" onClick={() => setNavOpen(true)} aria-label="Open navigation"><Menu className="h-4 w-4" /></button>
           <button type="button" onClick={openPalette} className="interactive hidden h-9 w-full max-w-sm items-center gap-2 rounded-lg border bg-card px-3 text-left text-sm text-muted-foreground hover:border-primary/40 sm:flex">
             <Search className="h-4 w-4" /><span className="flex-1 truncate">Search incidents, alerts, rules, hosts</span><Kbd>Ctrl K</Kbd>
@@ -254,7 +256,7 @@ export function ConsoleShell({ mode, children }: { mode: Mode; children: ReactNo
           </div>
         </header>
         {mode === "demo" && (
-          <div className="border-b bg-gradient-to-r from-cyan-500/10 via-violet-500/5 to-transparent px-4 py-2 text-center text-[11.5px] text-muted-foreground sm:px-6">
+          <div className="border-b bg-gradient-to-r from-cyan-500/10 via-violet-500/5 to-transparent px-4 py-2 text-center text-[11px] leading-4 text-muted-foreground sm:px-6 sm:text-[11.5px]">
             <BookOpenCheck className="mr-1.5 inline h-3.5 w-3.5 text-primary" />
             Recruiter demo. Telemetry is synthetic, the detection logic is real: Sigma rules, correlation, WAF and intel matching all run live in your browser.
           </div>
