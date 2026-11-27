@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { getEngine, setPaused, useEngine, usePaused } from "@/lib/engine/use-engine";
 import { logoutAction } from "@/app/(auth)/login/actions";
 import { Kbd, SevBadge, ago } from "./kit";
+import { VyomrixWordmark } from "@/components/brand";
 
 type Mode = "demo" | "owner";
 
@@ -40,17 +41,6 @@ const NAV: { group: string; items: { href: string; label: string; icon: typeof A
   ] },
 ];
 
-function Logo() {
-  return (
-    <span className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-violet-600 shadow-[0_0_24px_-4px_rgb(34_211_238/.7)]">
-      <svg viewBox="0 0 24 24" className="h-5 w-5 text-white" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z" />
-        <path d="m8.5 11.5 3.5 3.5 4-6" />
-      </svg>
-    </span>
-  );
-}
-
 function Sidebar({ mode, open, onClose }: { mode: Mode; open: boolean; onClose: () => void }) {
   const pathname = usePathname();
   const engine = useEngine();
@@ -65,11 +55,7 @@ function Sidebar({ mode, open, onClose }: { mode: Mode; open: boolean; onClose: 
       {open && <button className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm lg:hidden" aria-label="Close navigation" onClick={onClose} />}
       <aside className={cn("fixed inset-y-0 left-0 z-50 flex w-[260px] -translate-x-full flex-col border-r bg-sidebar/95 backdrop-blur-xl transition-transform duration-200 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0", open && "translate-x-0")} aria-label="Primary navigation">
         <div className="flex h-16 items-center gap-3 border-b px-4">
-          <Logo />
-          <div className="min-w-0 flex-1">
-            <p className="text-[15px] font-bold tracking-[.14em]">VYOMRIX</p>
-            <p className="text-[10px] uppercase tracking-[.16em] text-muted-foreground">Detection and response</p>
-          </div>
+          <Link href="/" className="min-w-0 flex-1 text-foreground" aria-label="VYOMRIX overview"><VyomrixWordmark descriptor="Detection and response" /></Link>
           <button className="rounded-md p-1.5 text-muted-foreground hover:bg-muted lg:hidden" onClick={onClose} aria-label="Close navigation"><X className="h-4 w-4" /></button>
         </div>
         <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">

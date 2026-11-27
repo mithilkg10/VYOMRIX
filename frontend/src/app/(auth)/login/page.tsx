@@ -50,22 +50,20 @@ export default function LoginPage() {
   return (
     <AuthCard>
       <AuthEyebrow icon={<Sparkles />}>Recruiter access</AuthEyebrow>
-      <h1 className="mt-3 text-[1.7rem] font-semibold leading-tight tracking-tight text-white">See it working in two minutes</h1>
+      <h1 className="mt-4 text-[2rem] font-semibold leading-[1.1] tracking-[-0.01em] text-white">See it working in two minutes</h1>
       <p className="mt-2 text-sm leading-6 text-slate-400">No account needed. Launch an attack, watch the rules catch each step and contain the incident yourself.</p>
       <form action="/demo-login" method="post" className="mt-6">
-        <button type="submit" className="group relative inline-flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 text-[15px] font-semibold text-slate-950 shadow-[0_12px_40px_-12px_rgb(34_211_238/.8)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/30">
+        <button type="submit" className="group relative inline-flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-lg bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-500 text-[15px] font-semibold text-slate-950 shadow-[0_12px_40px_-12px_rgb(34_211_238/.8)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/30">
           <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
           <span className="relative">Open recruiter demo</span>
           <ArrowRight className="relative h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </button>
       </form>
-      <ul className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px] text-slate-400">
-        {["30 minute session", "Synthetic data", "Stays in your tab"].map((t) => (
-          <li key={t} className="rounded-lg border border-white/[.07] px-2 py-1.5">{t}</li>
-        ))}
-      </ul>
+      <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] uppercase tracking-[.18em] text-slate-500">
+        <span>30 min session</span><span className="h-1 w-1 rounded-full bg-cyan-400/60" /><span>Synthetic data</span><span className="h-1 w-1 rounded-full bg-cyan-400/60" /><span>Stays in your tab</span>
+      </p>
 
-      <div className="my-7 flex items-center gap-3 text-[10.5px] font-semibold uppercase tracking-[.2em] text-slate-500">
+      <div className="my-9 flex items-center gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[.28em] text-slate-500">
         <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/15" />
         Owner sign in
         <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/15" />
@@ -98,7 +96,7 @@ export default function LoginPage() {
             </button>
           </div>
         </div>
-        <button type="submit" disabled={isPending} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[.04] text-sm font-semibold text-slate-100 transition hover:border-cyan-400/40 hover:bg-white/[.07] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/20 disabled:opacity-60">
+        <button type="submit" disabled={isPending} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-transparent text-sm font-semibold text-slate-100 transition hover:border-cyan-400/40 hover:bg-white/[.07] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-cyan-400/20 disabled:opacity-60">
           {isPending ? "Signing in..." : "Sign in"}
         </button>
       </form>

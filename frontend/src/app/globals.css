@@ -107,6 +107,16 @@
   .row-in { animation: row-in .5s var(--ease-out); }
   @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   .radar-sweep { animation: sweep 4s linear infinite; transform-origin: 50% 50%; }
+  .vx-sweep { animation: sweep 9s linear infinite; }
+  @keyframes vx-blip { 0%, 62%, 100% { opacity: 0; transform: scale(.6); } 68% { opacity: 1; transform: scale(1.15); } 80% { opacity: .9; transform: scale(1); } }
+  .vx-blip { opacity: 0; animation: vx-blip 5.5s ease-out infinite; }
+  @keyframes vx-scan { 0% { top: -2%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { top: 102%; opacity: 0; } }
+  .vx-scan { animation: vx-scan 11s linear infinite; }
+  @keyframes vx-float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--vx-rot, 0deg)); opacity: .55; } 50% { transform: translate3d(0, -16px, 0) rotate(calc(var(--vx-rot, 0deg) + 5deg)); opacity: 1; } }
+  .vx-float { animation: vx-float 9s ease-in-out infinite; will-change: transform, opacity; }
+  @keyframes vx-feed-in { from { opacity: 0; transform: translateX(-6px); } to { transform: none; } }
+  .vx-feed-in { animation: vx-feed-in .45s var(--ease-out); }
+  @media (prefers-reduced-motion: reduce) { .vx-sweep, .vx-blip, .vx-scan, .vx-float, .vx-feed-in { animation: none; } .vx-blip { opacity: .6; } }
 }
 
 @media (prefers-reduced-motion: reduce) {
