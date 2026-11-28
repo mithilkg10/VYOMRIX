@@ -27,7 +27,7 @@ const ORIGINS = [
 export function WorldSignals({ className }: { className?: string }) {
   return (
     <svg viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} className={cn("block", className)} aria-hidden="true">
-      <path d={WORLD_DOTS} stroke="currentColor" strokeOpacity=".22" strokeWidth="3.1" strokeLinecap="round" fill="none" />
+      <path d={WORLD_DOTS} stroke="currentColor" strokeOpacity=".32" strokeWidth="3.2" strokeLinecap="round" fill="none" />
       {ORIGINS.map((o, i) => (
         <g key={i}>
           <path d={o.path} fill="none" stroke="currentColor" strokeOpacity=".10" strokeWidth=".8" />
