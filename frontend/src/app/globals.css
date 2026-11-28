@@ -117,7 +117,13 @@
   .vx-float { animation: vx-float 9s ease-in-out infinite; will-change: transform, opacity; }
   @keyframes vx-feed-in { from { opacity: 0; transform: translateX(-6px); } to { transform: none; } }
   .vx-feed-in { animation: vx-feed-in .45s var(--ease-out); }
-  @media (prefers-reduced-motion: reduce) { .vx-sweep, .vx-blip, .vx-scan, .vx-float, .vx-feed-in { animation: none; } .vx-blip { opacity: .6; } }
+  @keyframes vx-arc { 0% { stroke-dashoffset: 116; opacity: 0; } 4% { opacity: .9; } 42% { stroke-dashoffset: 0; opacity: .9; } 52%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .vx-arc { stroke-dasharray: 16 100; stroke-dashoffset: 116; opacity: 0; animation: vx-arc 7s ease-in-out infinite; }
+  @keyframes vx-origin { 0% { transform: scale(1); opacity: .9; } 30%, 100% { transform: scale(4.5); opacity: 0; } }
+  .vx-origin { opacity: 0; animation: vx-origin 7s ease-out infinite; }
+  @keyframes vx-target { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(6); opacity: 0; } }
+  .vx-target { animation: vx-target 2.4s ease-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .vx-sweep, .vx-blip, .vx-scan, .vx-float, .vx-feed-in, .vx-arc, .vx-origin, .vx-target { animation: none; } .vx-blip { opacity: .6; } .vx-arc { opacity: .35; stroke-dasharray: none; } }
 }
 
 @media (prefers-reduced-motion: reduce) {

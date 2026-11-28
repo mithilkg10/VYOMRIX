@@ -1,5 +1,6 @@
 import { Crosshair, Fingerprint, Lock, Radar, Satellite, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { WorldSignals } from "./world-map";
 
 const FLOATERS = [
   { Icon: Shield, cls: "left-[22%] top-[14%] h-12 w-12", delay: "0s", rot: "-12deg" },
@@ -26,7 +27,11 @@ export function ConsoleBackground() {
       <div className="absolute -bottom-48 right-[-10rem] h-[36rem] w-[36rem] rounded-full bg-violet-400/[.10] blur-[130px] dark:bg-violet-600/[.11]" />
       <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(rgb(var(--grid)/.06)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--grid)/.06)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_60%_40%,black_25%,transparent_80%)]" />
 
-      <svg className="absolute right-[-30vmax] top-[-12vmax] h-[110vmax] w-[110vmax] opacity-[.55] dark:opacity-70 md:right-[-22vmax] lg:right-[-14vmax]" viewBox="0 0 100 100">
+      <div className="absolute inset-x-0 top-[18vh] flex justify-center md:top-[14vh] lg:left-[260px]">
+        <WorldSignals className="w-[175vw] max-w-none opacity-70 dark:opacity-80 sm:w-[130vw] md:w-[105vw] lg:w-[min(92vw,1500px)]" />
+      </div>
+
+      <svg className="absolute right-[-30vmax] top-[-12vmax] h-[110vmax] w-[110vmax] opacity-30 dark:opacity-40 md:right-[-22vmax] lg:right-[-14vmax]" viewBox="0 0 100 100">
         <defs>
           <linearGradient id="cxSweep" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="currentColor" stopOpacity="0" /><stop offset="1" stopColor="currentColor" stopOpacity=".12" /></linearGradient>
         </defs>
