@@ -14,7 +14,7 @@ export function VyomrixMark({ className, accent = "#22d3ee" }: { className?: str
 }
 
 /** Wordmark with wide tracking, a hairline divider and a monospace descriptor. */
-export function VyomrixWordmark({ className, compact = false, descriptor = "Detection and response" }: { className?: string; compact?: boolean; descriptor?: string }) {
+export function VyomrixWordmark({ className, compact = false, descriptor = "SOC platform · SIEM engine" }: { className?: string; compact?: boolean; descriptor?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-3 text-current", className)}>
       <VyomrixMark className={compact ? "h-6 w-6" : "h-8 w-8"} />

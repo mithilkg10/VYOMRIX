@@ -3,9 +3,9 @@ import { AuthBackground, DetectionFeed } from "@/components/auth/auth-ui";
 import { VyomrixWordmark } from "@/components/brand";
 
 const POINTS = [
-  { icon: FlaskConical, title: "Sigma engine", text: "39 rules with correlation, compiled and run live." },
+  { icon: FlaskConical, title: "SIEM engine", text: "Log ingestion, 39 Sigma rules, correlation and hunting." },
   { icon: Crosshair, title: "Attack Lab", text: "Phishing, web and SSH attacks you can launch and stop." },
-  { icon: Radar, title: "Response loop", text: "Investigate, isolate, block and report in one place." },
+  { icon: Radar, title: "SOC workflow", text: "Triage, investigate, isolate, block and report." },
 ];
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
@@ -15,8 +15,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
       <div className="relative mx-auto grid min-h-dvh w-full max-w-7xl items-center gap-12 px-6 py-10 sm:px-10 lg:grid-cols-[1.2fr_1px_minmax(0,25rem)] lg:gap-16 lg:px-12">
         <aside className="hidden lg:block">
-          <VyomrixWordmark className="text-white" descriptor="Detection and response platform" />
-          <p className="mt-14 font-mono text-[11px] uppercase tracking-[.3em] text-cyan-300/80">Security operations, end to end</p>
+          <VyomrixWordmark className="text-white" descriptor="SOC platform · built in SIEM engine" />
+          <p className="mt-14 font-mono text-[11px] uppercase tracking-[.3em] text-cyan-300/80">SOC platform · SIEM engine</p>
           <p className="mt-4 max-w-xl text-[2.75rem] font-semibold leading-[1.06] tracking-[-0.02em] text-white">
             Detect, investigate
             <br />
@@ -24,7 +24,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-violet-400 bg-clip-text text-transparent">in real time.</span>
           </p>
           <p className="mt-5 max-w-lg text-[15px] leading-7 text-slate-400">
-            A security operations console with a working detection pipeline underneath. The telemetry is simulated. The rules, correlation, WAF and response decisions are real.
+            A SOC platform with its own SIEM engine underneath: log ingestion, Sigma detection, correlation and hunting, then triage, response and reporting. The telemetry is simulated. Every detection and decision is real.
           </p>
           <div className="mt-10 max-w-xl"><DetectionFeed /></div>
           <ul className="mt-12 grid max-w-xl grid-cols-3 gap-8">

@@ -2,7 +2,7 @@
 
 **Live demo:** https://vyomrix.vercel.app/login and choose **Open recruiter demo**. No account is needed.
 
-VYOMRIX is a detection and response platform I built to show the whole path a SOC analyst works through: raw telemetry, detection, correlation, triage, investigation, containment and reporting. The hosted demo runs a real detection engine in your browser against a simulated lab network, so you can launch an attack, watch which rules catch each step and stop it before it reaches the file server.
+VYOMRIX is a SOC platform with a built in SIEM engine. The SIEM side ingests logs from every sensor, runs Sigma detection and correlation rules, matches threat intel and lets you hunt across all events. The SOC side turns those detections into incidents and covers triage, investigation, containment and reporting. The hosted demo runs the whole thing in your browser against a simulated lab network, so you can launch an attack, watch which rules catch each step and stop it before it reaches the file server.
 
 [Portfolio case study](https://mithilkg-portfolio.vercel.app/projects/vyomrix-security-platform) · [Cyber Defense Lab investigations](https://github.com/mithilkg10/MKG-Cyber-Defense-Lab)
 
@@ -14,7 +14,7 @@ VYOMRIX is a detection and response platform I built to show the whole path a SO
 4. Open the incident, look at the process tree (the encoded PowerShell is decoded inline), add a note, run the containment playbook and download the PDF report.
 5. In **Detections**, open any rule, click *Edit in playground*, change a value and run it against every event in memory.
 
-## How it works
+## How it works: the SIEM engine
 
 ```text
  telemetry generator          one fixed seed per second of time, so history is stable
@@ -60,7 +60,7 @@ cd frontend && npm run test                           # engine, compiler, WAF an
 cd frontend && npm run export:detection               # regenerate the YAML and parity fixtures
 ```
 
-## Console
+## SOC console
 
 | Page | What it does |
 | --- | --- |

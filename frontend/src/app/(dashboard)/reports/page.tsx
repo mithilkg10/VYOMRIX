@@ -108,7 +108,7 @@ function Reports() {
       <article className="panel mx-auto max-w-4xl overflow-hidden">
         <header className="relative overflow-hidden bg-[#06101f] p-8 text-white">
           <div className="absolute inset-x-0 bottom-0 h-1 bg-cyan-400" />
-          <p className="text-xs font-bold tracking-[.2em] text-cyan-300">VYOMRIX <span className="font-normal tracking-normal text-slate-400">Detection and response platform</span></p>
+          <p className="text-xs font-bold tracking-[.2em] text-cyan-300">VYOMRIX <span className="font-normal tracking-normal text-slate-400">SOC platform with a built in SIEM engine</span></p>
           <h2 className="mt-3 text-2xl font-semibold">{doc.title}</h2>
           <p className="mt-1 text-sm text-slate-300">{doc.subtitle}</p>
           <span className="absolute right-8 top-8 rounded bg-cyan-400 px-2.5 py-1 text-[11px] font-bold text-slate-950">{doc.badge}</span>

@@ -11,10 +11,10 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", 
 
 export const metadata: Metadata = {
   title: {
-    default: "VYOMRIX | Security Operations Platform",
+    default: "VYOMRIX | SOC Platform with a Built In SIEM Engine",
     template: "%s | VYOMRIX",
   },
-  description: "Detection and response platform with a live Sigma engine, correlation, WAF, threat intel, attack simulation and incident response.",
+  description: "SOC platform with a built in SIEM engine: log ingestion, Sigma detection and correlation, threat hunting, WAF, threat intel, attack simulation and incident response.",
   robots: { index: true, follow: true },
 };
 

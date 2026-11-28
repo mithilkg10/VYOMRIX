@@ -89,7 +89,7 @@ export default function OverviewPage() {
         <div className="relative grid gap-6 p-6 lg:grid-cols-[1fr_320px] lg:p-8">
           <div className="flex flex-col justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border bg-card/70 px-3 py-1 text-[11px] font-semibold text-muted-foreground"><span className="live-dot" />Live security operations · corp.local lab</div>
+              <div className="inline-flex items-center gap-2 rounded-full border bg-card/70 px-3 py-1 text-[11px] font-semibold text-muted-foreground"><span className="live-dot" />SOC platform · built in SIEM engine · corp.local lab</div>
               <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
                 Detect, investigate and contain,<br className="hidden sm:block" /> <span className="gradient-text">in real time.</span>
               </h1>

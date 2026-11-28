@@ -52,7 +52,7 @@ export function buildReportPdf(doc: ReportDoc) {
       rect(0, H - 120, W, 120, "#06101f");
       rect(0, H - 124, W, 4, "#22d3ee");
       text("VYOMRIX", M, H - 44, 11, true, "#22d3ee");
-      text("Detection and response platform", M + 66, H - 44, 8.5, false, "#94a3b8");
+      text("SOC platform with a built in SIEM engine", M + 66, H - 44, 8.5, false, "#94a3b8");
       text(doc.title, M, H - 76, 19, true, "#ffffff");
       text(doc.subtitle, M, H - 98, 9.5, false, "#cbd5e1");
       rect(W - M - 110, H - 56, 110, 20, "#22d3ee");
