@@ -28,7 +28,7 @@ export function ConsoleBackground() {
       <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(rgb(var(--grid)/.06)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--grid)/.06)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_60%_40%,black_25%,transparent_80%)]" />
 
       <div className="absolute inset-x-0 top-[18vh] flex justify-center md:top-[14vh] lg:left-[260px]">
-        <WorldSignals className="w-[175vw] max-w-none opacity-70 dark:opacity-80 sm:w-[130vw] md:w-[105vw] lg:w-[min(92vw,1500px)]" />
+        <WorldSignals className="w-[175vw] max-w-none opacity-70 dark:opacity-80 sm:w-[130vw] md:w-[100vw] lg:w-[min(calc(100vw-320px),1400px)]" />
       </div>
 
       <svg className="absolute right-[-30vmax] top-[-12vmax] h-[110vmax] w-[110vmax] opacity-30 dark:opacity-40 md:right-[-22vmax] lg:right-[-14vmax]" viewBox="0 0 100 100">

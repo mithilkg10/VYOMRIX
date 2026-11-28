@@ -80,8 +80,8 @@ export function AuthBackground() {
       <div className="absolute -bottom-48 right-[-10rem] h-[38rem] w-[38rem] rounded-full bg-violet-600/[.12] blur-[130px]" />
       <div className="absolute inset-0 [background-image:linear-gradient(rgb(148_197_255/.04)_1px,transparent_1px),linear-gradient(90deg,rgb(148_197_255/.04)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_78%)]" />
 
-      <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center text-cyan-300">
-        <WorldSignals className="w-[190vw] max-w-none opacity-60 sm:w-[140vw] lg:w-[min(100vw,1600px)]" />
+      <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center text-cyan-300 lg:[mask-image:linear-gradient(to_right,black_0%,black_52%,transparent_78%)]">
+        <WorldSignals className="w-[190vw] max-w-none opacity-45 sm:w-[140vw] lg:w-[min(94vw,1500px)]" />
       </div>
 
       <svg className="absolute left-1/2 top-1/2 h-[min(120vh,1100px)] w-[min(120vh,1100px)] -translate-x-1/2 -translate-y-1/2 opacity-40 lg:left-[34%]" viewBox="0 0 100 100">
