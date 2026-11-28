@@ -29,13 +29,13 @@ function Assets() {
   return (
     <Page>
       <PageHeader eyebrow="Inventory" title="Assets" description="Eleven hosts across the user LAN, server VLAN, DMZ and the deception segment. Risk is the weighted sum of open alerts on the host in the last hour. Isolation cuts the host off from the network, which stops any attack step that needs it." />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Monitored hosts" value={rows.length} hint={`${rows.filter((r) => r.a.offline).length} offline`} icon={<Server className="h-4 w-4" />} />
         <Stat label="At risk or compromised" value={rows.filter((r) => r.state === "At risk" || r.state === "Compromised").length} hint="Risk 20 or higher" icon={<ShieldCheck className="h-4 w-4" />} tone="rose" />
         <Stat label="Isolated" value={engine.world.isolated.size} hint="Network contained" icon={<Lock className="h-4 w-4" />} tone="violet" />
         <Stat label="Internet facing" value={rows.filter((r) => r.a.internetFacing).length} hint="DMZ and decoy" icon={<Globe className="h-4 w-4" />} tone="amber" />
       </div>
-      <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {rows.map(({ a, risk, state, events, open }) => (
           <article key={a.id} className={cn("panel interactive flex flex-col p-5 hover:border-primary/40", host === a.hostname && "ring-2 ring-primary/50")}>
             <div className="flex items-start gap-4">

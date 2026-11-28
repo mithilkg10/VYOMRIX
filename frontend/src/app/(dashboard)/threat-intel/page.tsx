@@ -37,7 +37,7 @@ export default function ThreatIntelPage() {
   return (
     <Page>
       <PageHeader eyebrow="Enrichment" title="Threat Intelligence" description="Every IP, domain, URL and SHA 256 that appears in telemetry is checked against the indicator store as it is ingested, including addresses and URLs pulled out of command lines. Indicators here are synthetic and use the RFC 5737 documentation ranges and the reserved .example domain." />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Indicators loaded" value={engine.iocs.length} hint={`${FEEDS.length} feeds`} icon={<Database className="h-4 w-4" />} />
         <Stat label="Matches in window" value={st.hits} hint={`${st.alerts} alerts after deduplication`} icon={<Fingerprint className="h-4 w-4" />} tone="rose" />
         <Stat label="Honeypot sources" value={engine.honeypot.size} hint="Addresses seen by the decoy" icon={<Radio className="h-4 w-4" />} tone="violet" />
@@ -73,7 +73,7 @@ export default function ThreatIntelPage() {
         )}
       </Panel>
 
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
         <Panel title="Indicator store" bodyClassName="p-0">
           <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-left text-xs">
             <thead className="border-b bg-muted/40 text-[10px] uppercase tracking-wider text-muted-foreground"><tr><th className="px-4 py-2">Indicator</th><th className="px-3 py-2">Threat</th><th className="px-3 py-2">Feed</th><th className="px-3 py-2 text-right">Conf.</th><th className="px-3 py-2 text-right">Sightings</th><th className="px-3 py-2">Last seen</th></tr></thead>

@@ -66,7 +66,7 @@ function Hunting() {
         <input id="hunt" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder='host:db-lab-01 (Image:*tar OR query:*.example)' className="h-10 flex-1 bg-transparent font-mono text-sm outline-none" spellCheck={false} />
         <Btn type="submit" variant="primary"><Play />Hunt</Btn>
       </form>
-      <div className="grid gap-6 xl:grid-cols-[280px_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[280px_1fr]">
         <div className="space-y-6">
           <Panel title={<span className="flex items-center gap-2"><Bookmark className="h-4 w-4 text-primary" />Saved hunts</span>} bodyClassName="p-2">
             {SAVED_HUNTS.map((h) => (

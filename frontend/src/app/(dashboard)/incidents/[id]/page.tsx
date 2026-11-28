@@ -124,7 +124,7 @@ export default function IncidentPage({ params }: { params: Promise<{ id: string 
         </div>
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_360px]">
         <div className="min-w-0 space-y-6">
           <Panel title="Investigation" actions={<Tabs value={tab} onChange={setTab} tabs={[{ id: "timeline", label: "Timeline" }, { id: "tree", label: "Process tree" }, { id: "evidence", label: `Evidence ${data.evidence.length}` }]} />}>
             {tab === "timeline" && (

@@ -115,7 +115,7 @@ export default function OverviewPage() {
         </div>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6">
         <Stat label="Events, last hour" value={fmtNum(m.lastHour)} hint="All sensors" icon={<Activity className="h-4 w-4" />} spark={m.spark} />
         <Stat label="Open incidents" value={m.open.length} hint={`${engine.incidents.length} in total`} icon={<ShieldAlert className="h-4 w-4" />} tone="rose" />
         <Stat label="New high and critical" value={m.newAlerts.length} hint="Awaiting triage" icon={<Siren className="h-4 w-4" />} tone="amber" />
@@ -124,7 +124,7 @@ export default function OverviewPage() {
         <Stat label="Requests blocked" value={fmtNum(m.blocked)} hint="WAF and edge, last hour" icon={<Ban className="h-4 w-4" />} tone="sky" />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Panel className="xl:col-span-2" title="Telemetry and detections" subtitle="Events per minute with alerts stacked by severity, last 90 minutes">
           <TelemetryChart engine={engine} />
         </Panel>
@@ -143,7 +143,7 @@ export default function OverviewPage() {
         </Panel>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Panel title="Incidents" subtitle="Grouped by shared hosts, users and addresses" actions={<Link href="/incidents" className="text-xs font-semibold text-primary hover:underline">All incidents</Link>} bodyClassName="space-y-2.5">
           {engine.incidents.slice(-5).reverse().map((i) => (
             <Link key={i.id} href={`/incidents/${i.id}`} className="block rounded-xl border p-3 hover:border-primary/40 hover:bg-muted/40">

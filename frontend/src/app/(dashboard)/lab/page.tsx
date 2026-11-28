@@ -41,7 +41,7 @@ function RunView({ engine, run }: { engine: Engine; run: ScenarioRun }) {
       subtitle={`Attacker ${run.attacker} · started ${fmtTime(run.startSec * 1000)} · ${detected.length} of ${executed.length} executed steps detected`}
       actions={incident && <Link href={`/incidents/${incident.id}`} className="inline-flex h-8 items-center gap-2 rounded-lg border bg-card px-3 text-xs font-semibold hover:bg-muted"><SevBadge level={incident.severity} />{incident.id}</Link>}>
       <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-muted"><div className={cn("h-full rounded-full transition-all duration-700", run.status === "contained" ? "bg-emerald-500" : run.status === "completed" ? "bg-rose-500" : "bg-gradient-to-r from-cyan-500 to-violet-500")} style={{ width: `${(done / run.steps.length) * 100}%` }} /></div>
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
         <ol className="relative space-y-1">
           {run.steps.map((s, i) => {
             const isLast = i === run.steps.length - 1;
@@ -119,7 +119,7 @@ export default function LabPage() {
           <><span className="text-xs text-muted-foreground">Clear all your actions and start fresh?</span><Btn size="sm" variant="danger" onClick={resetLab}>Reset lab</Btn><Btn size="sm" onClick={() => setConfirmReset(false)}>Cancel</Btn></>
         ) : <Btn size="sm" onClick={() => setConfirmReset(true)}><RotateCcw />Reset lab</Btn>} />
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {engine.scenarios.map((s) => {
           const active = engine.runs.some((r) => r.scenarioId === s.id && r.status === "running");
           return (

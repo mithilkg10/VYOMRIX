@@ -35,7 +35,7 @@ export default function MitrePage() {
   return (
     <Page>
       <PageHeader eyebrow="MITRE ATT&CK Enterprise" title="ATT&CK Coverage" description="Coverage is worked out from the technique tags of the rules that are actually loaded, not typed in by hand. Techniques without a rule are kept on the map on purpose, so the gaps are visible." actions={<Tabs value={view} onChange={setView} tabs={[{ id: "activity", label: "Live activity" }, { id: "coverage", label: "Rule coverage" }]} />} />
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Stat label="Techniques with a detection" value={`${covered} / ${TECHNIQUES.length}`} hint={`${Math.round((covered / TECHNIQUES.length) * 100)}% of the techniques tracked`} icon={<Target className="h-4 w-4" />} />
         <Stat label="Tactics with coverage" value={`${tacticsCovered} / ${TACTICS.length}`} hint="Columns with at least one rule" icon={<Grid3x3 className="h-4 w-4" />} tone="violet" />
         <Stat label="Techniques seen in alerts" value={active} hint="Excluding false positives" icon={<ShieldQuestion className="h-4 w-4" />} tone="rose" />

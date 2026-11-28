@@ -95,7 +95,7 @@ function Playground({ yaml, setYaml }: { yaml: string; setYaml: (y: string) => v
   const [event, setEvent] = useState<SecEvent | null>(null);
   const run = () => setResult(runPlayground(yaml, engine.events));
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
       <Panel title="Sigma rule" subtitle="Compiled by the same parser the live engine uses" actions={<Select label="Start from a rule" value="" onChange={(n) => { const r = engine.ruleByName.get(n); if (r) { setYaml(r.yaml.trim() + "\n"); setResult(null); } }} options={[{ value: "", label: "Load a rule…" }, ...engine.rules.filter((r) => r.kind === "event").map((r) => ({ value: r.name ?? r.id, label: r.title }))]} className="max-w-[220px] text-xs" />}>
         <label htmlFor="sigma" className="sr-only">Sigma rule YAML</label>
         <textarea id="sigma" value={yaml} onChange={(e) => setYaml(e.target.value)} spellCheck={false} rows={24} className="terminal w-full resize-y p-4 text-[12.5px] leading-[1.6] outline-none focus:ring-2 focus:ring-primary/40" />
@@ -133,7 +133,7 @@ function Detections() {
   return (
     <Page>
       <PageHeader eyebrow="Detection engineering" title="Detections" description="Rules are plain Sigma YAML. The in house compiler turns them into matchers at startup, and correlation rules follow the Sigma v2 format: event_count, value_count and temporal_ordered over named base rules." actions={<Link href="/mitre" className="inline-flex h-9 items-center gap-2 rounded-lg border bg-card px-3.5 text-sm font-medium hover:bg-muted"><Radar className="h-4 w-4" />Coverage map</Link>} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Rules loaded" value={engine.rules.length} hint={`${eventRules} single event, ${engine.rules.length - eventRules} correlation`} icon={<BookOpen className="h-4 w-4" />} />
         <Stat label="Techniques covered" value={techniques.size} hint="Distinct ATT&CK technique tags" icon={<Target className="h-4 w-4" />} tone="violet" />
         <Stat label="Alerts in window" value={alerts} hint="From rules, before deduplication" icon={<Layers className="h-4 w-4" />} tone="amber" />

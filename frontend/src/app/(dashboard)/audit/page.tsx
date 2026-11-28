@@ -23,7 +23,7 @@ export default function AuditPage() {
     <Page>
       <PageHeader eyebrow="Accountability" title="Audit Log" description="Every response action, status change and triage verdict is appended to a hash chain. Each entry stores the SHA 256 of the previous entry, so changing or removing any record breaks every hash after it. Verification recomputes the whole chain in the browser."
         actions={<><Btn onClick={download}><Download />Export JSON</Btn><Btn variant="primary" onClick={() => setChecked({ ...engine.verifyAudit(), at: Date.now() })}><ShieldCheck />Verify chain</Btn></>} />
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Stat label="Entries" value={engine.audit.length} hint="Since the window started" icon={<Link2 className="h-4 w-4" />} />
         <Stat label="Actors" value={new Set(engine.audit.map((a) => a.actor)).size} hint="Analysts and automation" icon={<ShieldCheck className="h-4 w-4" />} tone="violet" />
         <Stat label="Head hash" value={<span className="text-base">{engine.audit.length ? engine.audit[engine.audit.length - 1].hash.slice(0, 16) + "…" : "empty"}</span>} hint="Latest link in the chain" icon={<Link2 className="h-4 w-4" />} tone="emerald" />

@@ -43,14 +43,14 @@ export default function WafPage() {
   return (
     <Page>
       <PageHeader eyebrow="Edge protection" title="Web Application Firewall" description="Every request to the two DMZ web servers goes through this inspection before nginx logs it. Rules are modelled on the OWASP Core Rule Set at paranoia level 1: inputs are URL decoded up to three times, HTML entity decoded, stripped of SQL comments and lower cased, then each matching rule adds to an anomaly score. At 5 or more the request is blocked, or only logged in detection mode." />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Requests, last hour" value={fmtNum(stats.requests)} hint="Both web servers" icon={<Gauge className="h-4 w-4" />} />
         <Stat label="Blocked by WAF" value={fmtNum(stats.blocked)} hint="Anomaly score of 5 or more" icon={<Shield className="h-4 w-4" />} tone="emerald" />
         <Stat label="Logged, not blocked" value={fmtNum(stats.logged)} hint="Hosts in detection mode" icon={<ShieldOff className="h-4 w-4" />} tone="amber" />
         <Stat label="Dropped at the edge" value={fmtNum(stats.edge)} hint={`${engine.world.blockedIps.size} addresses on the block list`} icon={<Ban className="h-4 w-4" />} tone="rose" />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {PROTECTED.map((h) => {
           const m = engine.world.wafMode[h] ?? "blocking";
           return (
@@ -63,7 +63,7 @@ export default function WafPage() {
         })}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.1fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.1fr_1fr]">
         <Panel title="Request tester" subtitle="Inspect any request with the live rule set. Nothing is sent anywhere." glow>
           <div className="mb-3 flex flex-wrap gap-1.5">{WAF_PRESETS.map((p) => <button key={p.label} type="button" onClick={() => { setReq(p.req); runTest(p.req); }} className="rounded-md border bg-muted/40 px-2 py-1 text-[11px] font-medium hover:border-primary/40">{p.label}</button>)}</div>
           <form onSubmit={(e) => { e.preventDefault(); runTest(); }} className="space-y-2">

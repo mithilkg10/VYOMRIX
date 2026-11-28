@@ -31,7 +31,7 @@ export default function IncidentsPage() {
   return (
     <Page>
       <PageHeader eyebrow="Investigate" title="Incidents" description="Alerts of medium severity and above are grouped into incidents when they share a host, user or external address within 30 minutes. High and critical alerts can open a new incident on their own." />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Open" value={counts.open} hint="New or under investigation" icon={<ShieldAlert className="h-4 w-4" />} tone="rose" />
         <Stat label="Contained" value={counts.contained} hint="Threat stopped, clean up pending" icon={<ShieldCheck className="h-4 w-4" />} tone="sky" />
         <Stat label="Resolved" value={counts.resolved} hint="Closed with notes" icon={<ShieldCheck className="h-4 w-4" />} tone="emerald" />

@@ -30,13 +30,13 @@ export default function DeceptionPage() {
   return (
     <Page>
       <PageHeader eyebrow="Deception" title="SSH Honeypot" description="honeypot-ssh-01 runs a Cowrie style decoy that accepts weak credentials and records everything the attacker types. Nothing legitimate should ever touch it, so every interaction is a signal. Alerts from the decoy are kept out of incidents on purpose, and payload downloads raise their own detection." />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Login attempts" value={fmtNum(data.hp.filter((e) => e.fields.Event === "login_failed").length)} hint="Last 90 minutes" icon={<KeyRound className="h-4 w-4" />} />
         <Stat label="Unique sources" value={data.attackers.length} hint={`${data.attackers.filter((a) => lookupIoc(a.ip)).length} already on an intel feed`} icon={<Users className="h-4 w-4" />} tone="violet" />
         <Stat label="Shell sessions" value={data.logins} hint="Weak password accepted by the decoy" icon={<LogIn className="h-4 w-4" />} tone="amber" />
         <Stat label="Commands captured" value={data.cmds} hint="Full keystroke log" icon={<Terminal className="h-4 w-4" />} tone="rose" />
       </div>
-      <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.3fr_1fr]">
         <Panel title="Attacking sources" bodyClassName="p-0">
           <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-left text-xs">
             <thead className="border-b bg-muted/40 text-[10px] uppercase tracking-wider text-muted-foreground"><tr><th className="px-4 py-2">Source</th><th className="px-3 py-2 text-right">Attempts</th><th className="px-3 py-2 text-right">Logins</th><th className="px-3 py-2 text-right">Commands</th><th className="px-3 py-2">Last seen</th><th className="px-3 py-2">Intel</th><th className="px-3 py-2" /></tr></thead>
@@ -63,7 +63,7 @@ export default function DeceptionPage() {
           {selected && <p className="mt-3 text-xs text-muted-foreground">Usernames tried: {[...selected.usernames].slice(0, 8).join(", ") || "none"}</p>}
         </Panel>
       </div>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Panel title="Most tried usernames" bodyClassName="space-y-2.5">{bar(data.users, "bg-gradient-to-r from-violet-500 to-cyan-500")}</Panel>
         <Panel title="Most tried passwords" bodyClassName="space-y-2.5">{bar(data.pwds, "bg-gradient-to-r from-rose-500 to-orange-500")}</Panel>
       </div>
