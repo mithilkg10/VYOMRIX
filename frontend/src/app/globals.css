@@ -68,7 +68,7 @@
   --sidebar-accent: #0f182a; --sidebar-accent-foreground: #e6edf7;
   --surface-base: var(--background); --surface-raised: var(--card); --surface-elevated: var(--popover); --surface-sunken: var(--muted);
   --glow: 34 211 238; --glow-2: 139 92 246; --grid: 120 160 220;
-  --panel-bg: rgb(7 12 23 / .52); --panel-border: rgb(148 197 255 / .09); --panel-highlight: rgb(34 211 238 / .45);
+  --panel-bg: rgb(7 12 23 / .5); --panel-border: rgb(148 197 255 / .09); --panel-highlight: rgb(34 211 238 / .45);
   --shadow-panel: 0 1px 0 rgb(255 255 255 / .03) inset, 0 12px 36px rgb(0 0 0 / .35);
 }
 
@@ -91,7 +91,7 @@
 
 @layer components {
   .app-page { width: min(100%, var(--page-max)); margin-inline: auto; padding: var(--page-padding); }
-  .panel { @apply relative rounded-2xl border text-card-foreground; background: var(--panel-bg); border-color: var(--panel-border); box-shadow: var(--shadow-panel); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+  .panel { @apply relative rounded-2xl border text-card-foreground; background: var(--panel-bg); border-color: var(--panel-border); box-shadow: var(--shadow-panel); -webkit-backdrop-filter: blur(7px) saturate(140%); backdrop-filter: blur(7px) saturate(140%); }
   .panel::after { content: ""; position: absolute; left: 1.25rem; right: 1.25rem; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--panel-highlight), transparent); pointer-events: none; }
   .glass-bar { background: color-mix(in oklab, var(--background) 62%, transparent); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
   .panel-glow { position: relative; }
